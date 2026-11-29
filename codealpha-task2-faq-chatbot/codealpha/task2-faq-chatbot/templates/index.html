@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeAlpha AI Internship — FAQ Chatbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">CA</div>
+      <div>
+        <h1>CodeAlpha Assistant</h1>
+        <p>AI Internship FAQ Bot</p>
+      </div>
+    </div>
+
+    <p class="about">Ask anything about the AI internship — tasks, certificate, submission, LinkedIn &amp; GitHub requirements.</p>
+
+    <h2 class="side-heading">Try asking</h2>
+    <div class="examples">
+      {% for q in examples %}
+      <button class="example-btn" type="button">{{ q }}</button>
+      {% endfor %}
+    </div>
+
+    <p class="side-foot">Answers come from the official FAQ list, matched with TF-IDF + cosine similarity.</p>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-top">
+      <div class="status"><span class="dot"></span> Online — replies instantly</div>
+      <div class="top-tag">Task 2 · FAQ Chatbot</div>
+    </header>
+
+    <div id="chat-box" class="chat-box">
+      <div class="message bot-message">Hi there! I'm the CodeAlpha AI Internship assistant. Pick a question from the sidebar, or type your own below.</div>
+    </div>
+
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input id="user-input" type="text" placeholder="Type your question here..." required>
+      <button type="submit" aria-label="Send">&#10148;</button>
+    </form>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
